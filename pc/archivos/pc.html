@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enviar música al iPhone</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0c1214; color: #eef4f3; font: 17px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; max-width: 900px; padding: 40px 24px; }
+  #codigo { background: #fff; padding: 18px; border-radius: 16px; line-height: 0; flex: none; }
+  #codigo svg { width: 280px; height: 280px; }
+  section { flex: 1 1 360px; }
+  h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.01em; }
+  p { margin: 0 0 18px; color: #a1b1b0; overflow-wrap: anywhere; }
+  ol { margin: 0 0 22px; padding-left: 1.3em; } li { margin-bottom: 8px; }
+  code { display: block; font: 600 19px Consolas, monospace; color: #ffc457; user-select: all; overflow-wrap: anywhere; }
+  summary { cursor: pointer; } details p { margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <div id="codigo"></div>
+  <section>
+    <h1>Enviar música al iPhone</h1>
+    <p id="resumen"></p>
+    <ol>
+      <li>Conecta el iPhone a la misma red Wi‑Fi que este PC.</li>
+      <li>Escanea el código con la cámara del iPhone.</li>
+      <li>Toca Descargar en cada paquete.</li>
+      <li>Abre MiReproductor, entra en Añadir y elige los ZIP descargados.</li>
+    </ol>
+    <p>O escribe en Safari: <span id="direcciones"></span></p>
+    <details>
+      <summary>El iPhone no conecta</summary>
+      <p>Comprueba que ambos estén en la misma red, que no sea una red de invitados y que no haya una VPN activa.
+      Si Windows mostró un aviso del cortafuegos, cierra el programa, ábrelo otra vez y permite el acceso en redes privadas.
+      Sin router, activa Compartir Internet en el iPhone, conecta el PC a esa red y vuelve a abrir el programa.</p>
+    </details>
+  </section>
+</main>
+<script src="qr.js"></script>
+<script>
+  const datos = /*DATOS*/null;
+  document.getElementById("resumen").textContent = `${datos.canciones} canciones en ${datos.carpeta}. No cierres la ventana negra hasta terminar.`;
+  for (const d of datos.direcciones) document.getElementById("direcciones").append(Object.assign(document.createElement("code"), { textContent: d }));
+  if (datos.direcciones.length) {
+    const qr = qrcode(0, "M");
+    qr.addData(datos.direcciones[0]);
+    qr.make();
+    document.getElementById("codigo").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  } else document.getElementById("resumen").textContent = "Este PC no está conectado a ninguna red. Conéctalo a la misma Wi‑Fi que el iPhone y vuelve a abrir el programa.";
+</script>
+</body>
+</html>
